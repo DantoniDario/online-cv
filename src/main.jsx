@@ -1,6 +1,6 @@
-import React, { useState } from "react";
+
+import React from "react";
 import { createRoot } from "react-dom/client";
-import QRCode from "qrcode";
 import "./styles.css";
 
 const profile = {
@@ -16,8 +16,11 @@ const profile = {
 
 const experience = [
   {
-    company: "Ralph Lauren (EMEA)", role: "Business Planning Analyst", location: "Geneva, Switzerland",
-    period: "March 2023 – Present", tag: "Commercial performance · BI · Automation",
+    company: "Ralph Lauren (EMEA)",
+    role: "Business Planning Analyst",
+    location: "Geneva, Switzerland",
+    period: "March 2023 – Present",
+    tag: "Commercial performance · BI · Automation",
     points: [
       "Monitor commercial performance across EMEA regions representing more than €1 billion, analysing sales performance and physical delivery forecasts.",
       "Developed Python-based demand and revenue forecasting prototypes, achieving a 10-percentage-point increase in forecast accuracy versus the existing method. (Prototype; not deployed in production.)",
@@ -27,8 +30,11 @@ const experience = [
     ],
   },
   {
-    company: "VisilabGroup", role: "Data Analyst Marketing", location: "Geneva, Switzerland",
-    period: "September 2022 – March 2023", tag: "Customer analytics · Reporting automation",
+    company: "VisilabGroup",
+    role: "Data Analyst Marketing",
+    location: "Geneva, Switzerland",
+    period: "September 2022 – March 2023",
+    tag: "Customer analytics · Reporting automation",
     points: [
       "Analysed more than 1,000 customer feedback responses per month and monitored Net Promoter Score (NPS) performance.",
       "Automated recurring monthly data preparation using Power Query and VBA, reducing reporting preparation time by approximately 90%.",
@@ -37,8 +43,11 @@ const experience = [
     ],
   },
   {
-    company: "3M (EMEA)", role: "Supply Chain Analyst", location: "Bern, Switzerland",
-    period: "April 2022 – September 2022", tag: "Supply chain · SAP · Process improvement",
+    company: "3M (EMEA)",
+    role: "Supply Chain Analyst",
+    location: "Bern, Switzerland",
+    period: "April 2022 – September 2022",
+    tag: "Supply chain · SAP · Process improvement",
     points: [
       "Extracted and validated SAP ECC Material Master Data using Excel, Access, Power Query and VBA.",
       "Developed a VBA-based Excel tool for bulk SAP price updates across materials, countries and validity periods, reducing manual effort by approximately 80%.",
@@ -46,15 +55,21 @@ const experience = [
     ],
   },
   {
-    company: "The Smell & Taste Lab", role: "Statistician (Freelance)", location: "Geneva, Switzerland",
-    period: "May 2021 – June 2021", tag: "Statistics · R · ANOVA",
+    company: "The Smell & Taste Lab",
+    role: "Statistician (Freelance)",
+    location: "Geneva, Switzerland",
+    period: "May 2021 – June 2021",
+    tag: "Statistics · R · ANOVA",
     points: [
       "Analysed sensory evaluation survey data from 20 participants and performed statistical analysis and ANOVA testing in RStudio.",
     ],
   },
   {
-    company: "AVIVO", role: "Data Analyst (Volunteering)", location: "Geneva, Switzerland",
-    period: "March 2021 – May 2021", tag: "Survey analysis · Social impact",
+    company: "AVIVO",
+    role: "Data Analyst (Volunteering)",
+    location: "Geneva, Switzerland",
+    period: "March 2021 – May 2021",
+    tag: "Survey analysis · Social impact",
     points: [
       "Collected and analysed survey responses from more than 100 participants to identify digital training needs among senior citizens in Geneva.",
     ],
@@ -105,10 +120,7 @@ const projects = [
     type: "Python · Web scraping · Data collection",
     description: "Developed a web scraping project to collect and structure information about mosques across France. Automated the extraction and organisation of publicly available web data to build a structured dataset for further analysis.",
     links: [
-      {
-        label: "GitHub Repository",
-        href: "https://github.com/DantoniDario/FrenchMosquee"
-      },
+      { label: "GitHub Repository", href: "https://github.com/DantoniDario/FrenchMosquee" },
     ],
   },
 ];
@@ -142,148 +154,258 @@ function Icon({ name }) {
     linkedin: <><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6ZM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></>,
     check: <><path d="m5 12 4 4L19 6"/></>,
   };
-  return <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">{paths[name]}</svg>;
+
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+      {paths[name]}
+    </svg>
+  );
 }
 
 function App() {
-  const [qrUrl, setQrUrl] = useState(window.location.origin);
-  const [qrData, setQrData] = useState("");
-  const [qrError, setQrError] = useState("");
+  return (
+    <>
+      <header className="topbar">
+        <a className="wordmark" href="#home">DD<span>.</span></a>
+        <nav>
+          <a href="#about">About</a>
+          <a href="#experience">Experience</a>
+          <a href="#projects">Projects</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <a className="nav-cta" href={`mailto:${profile.email}`}>
+          Get in touch <Icon name="arrow"/>
+        </a>
+      </header>
 
-  async function generateQr(e) {
-    e.preventDefault();
-    setQrError("");
-    try {
-      const url = new URL(qrUrl);
-      const data = await QRCode.toDataURL(url.href, { width: 320, margin: 2, color: { dark: "#14243a", light: "#ffffff" } });
-      setQrData(data);
-    } catch {
-      setQrError("Enter a valid website address, including https://");
-      setQrData("");
-    }
-  }
-
-  return <>
-    <header className="topbar">
-      <a className="wordmark" href="#home">DD<span>.</span></a>
-      <nav><a href="#about">About</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#contact">Contact</a></nav>
-      <a className="nav-cta" href={`mailto:${profile.email}`}>Get in touch <Icon name="arrow"/></a>
-    </header>
-
-    <main>
-      <section className="hero section-wrap" id="home">
-        <div className="hero-copy">
-          <div className="eyebrow"><span className="status-dot"/> OPEN TO PROFESSIONAL OPPORTUNITIES <span className="eyebrow-line"/></div>
-          <h1>Turning data into<br/><em>business impact.</em></h1>
-          <p className="hero-lead">I’m {profile.name}, a data analyst passionate based in Geneva, Switzerland. I connect business needs, analytics and technology to make information more useful, decisions clearer and processes more efficient.</p>
-          <div className="hero-actions">
-            <a className="button button-dark" href="#experience">Explore my experience <Icon name="arrow"/></a>
-            <a className="text-link" href="#contact">Let’s connect <span>↗</span></a>
+      <main>
+        <section className="hero section-wrap" id="home">
+          <div className="hero-copy">
+            <div className="eyebrow">
+              <span className="status-dot"/>
+              OPEN TO PROFESSIONAL OPPORTUNITIES
+              <span className="eyebrow-line"/>
+            </div>
+            <h1>Turning data into<br/><em>business impact.</em></h1>
+            <p className="hero-lead">
+              I’m {profile.name}, a data analyst passionate based in Geneva, Switzerland. I connect business needs, analytics and technology to make information more useful, decisions clearer and processes more efficient.
+            </p>
+            <div className="hero-actions">
+              <a className="button button-dark" href="#experience">
+                Explore my experience <Icon name="arrow"/>
+              </a>
+              <a className="text-link" href="#contact">Let’s connect <span>↗</span></a>
+            </div>
+            <div className="hero-meta">
+              <span><Icon name="pin"/> Geneva, Switzerland</span>
+              <span>FR Native · EN C1</span>
+            </div>
           </div>
-          <div className="hero-meta"><span><Icon name="pin"/> Geneva, Switzerland</span><span>FR Native · EN C1</span></div>
-        </div>
-        <div className="hero-aside">
-          <div className="monogram-card">
-            <img
-              src="/profil.jpeg"
-              alt="Dario Dantoni"
-              className="profile-picture"
-            />
+
+          <div className="hero-aside">
+            <div className="monogram-card">
+              <img src="/profil.jpeg" alt="Dario Dantoni" className="profile-picture"/>
+            </div>
+            <div className="floating-stat">
+              <strong>€1B+</strong>
+              <span>EMEA commercial<br/>performance scope</span>
+            </div>
           </div>
-          <div className="floating-stat"><strong>€1B+</strong><span>EMEA commercial<br/>performance scope</span></div>
-        </div>
-        <div className="hero-bottom"><span>SCROLL TO EXPLORE</span><span className="scroll-line"/></div>
-      </section>
 
-      <section className="intro-band">
-        <div className="section-wrap intro-grid">
-          <span className="section-kicker">01 / PROFILE</span>
-          <p>Analytical thinking, practical execution and cross-functional collaboration — <strong>from raw data to business decisions.</strong></p>
-        </div>
-      </section>
+          <div className="hero-bottom">
+            <span>SCROLL TO EXPLORE</span>
+            <span className="scroll-line"/>
+          </div>
+        </section>
 
-      <section className="section-wrap content-section" id="about">
-        <div className="section-heading"><div><span className="section-kicker">02 / ABOUT</span><h2>Business-minded.<br/><em>Data-driven.</em></h2></div><p className="section-summary">My work sits at the intersection of business performance, data analysis and technology. I enjoy turning complex information into clear reporting, improving processes and working with teams to solve practical problems.</p></div>
-        <div className="metric-grid">
-          <div className="metric"><strong>75<span>%</span></strong><p>Less recurring reporting time through automation at Ralph Lauren.</p></div>
-          <div className="metric"><strong>90<span>%</span></strong><p>Less monthly reporting preparation time at VisilabGroup.</p></div>
-          <div className="metric"><strong>10<span>pp</span></strong><p>Forecast accuracy improvement in a Python prototype.</p></div>
-          <div className="metric"><strong>217</strong><p>Economies covered in my World Bank data project.</p></div>
-        </div>
-        <p className="fine-print">Figures reflect individual projects and reported results. The forecasting improvement was achieved in a prototype, not a production deployment.</p>
-      </section>
+        <section className="intro-band">
+          <div className="section-wrap intro-grid">
+            <span className="section-kicker">01 / PROFILE</span>
+            <p>
+              Analytical thinking, practical execution and cross-functional collaboration — <strong>from raw data to business decisions.</strong>
+            </p>
+          </div>
+        </section>
 
-      <section className="experience-section" id="experience">
-        <div className="section-wrap content-section">
-          <div className="section-heading"><div><span className="section-kicker">03 / EXPERIENCE</span><h2>Where I’ve<br/><em>made a difference.</em></h2></div><p className="section-summary">Experience across commercial planning, customer analytics and supply chain — combining hands-on analysis with process improvement and stakeholder coordination.</p></div>
-          <div className="timeline">
-            {experience.map((job, i) => <article className="job" key={job.company}>
-              <div className="job-index">{String(i + 1).padStart(2, "0")}</div>
-              <div className="job-main">
-                <div className="job-top"><div><h3>{job.role}</h3><div className="company">{job.company} <span>·</span> {job.location}</div></div><div className="period">{job.period}</div></div>
-                <div className="job-tag">{job.tag}</div>
-                <ul>{job.points.map((point, j) => <li key={j}>{point}</li>)}</ul>
+        <section className="section-wrap content-section" id="about">
+          <div className="section-heading">
+            <div>
+              <span className="section-kicker">02 / ABOUT</span>
+              <h2>Business-minded.<br/><em>Data-driven.</em></h2>
+            </div>
+            <p className="section-summary">
+              My work sits at the intersection of business performance, data analysis and technology. I enjoy turning complex information into clear reporting, improving processes and working with teams to solve practical problems.
+            </p>
+          </div>
+
+          <div className="metric-grid">
+            <div className="metric"><strong>75<span>%</span></strong><p>Less recurring reporting time through automation at Ralph Lauren.</p></div>
+            <div className="metric"><strong>90<span>%</span></strong><p>Less monthly reporting preparation time at VisilabGroup.</p></div>
+            <div className="metric"><strong>10<span>pp</span></strong><p>Forecast accuracy improvement in a Python prototype.</p></div>
+            <div className="metric"><strong>217</strong><p>Economies covered in my World Bank data project.</p></div>
+          </div>
+
+          <p className="fine-print">
+            Figures reflect individual projects and reported results. The forecasting improvement was achieved in a prototype, not a production deployment.
+          </p>
+        </section>
+
+        <section className="experience-section" id="experience">
+          <div className="section-wrap content-section">
+            <div className="section-heading">
+              <div>
+                <span className="section-kicker">03 / EXPERIENCE</span>
+                <h2>Where I’ve<br/><em>made a difference.</em></h2>
               </div>
-            </article>)}
+              <p className="section-summary">
+                Experience across commercial planning, customer analytics and supply chain — combining hands-on analysis with process improvement and stakeholder coordination.
+              </p>
+            </div>
+
+            <div className="timeline">
+              {experience.map((job, i) => (
+                <article className="job" key={job.company}>
+                  <div className="job-index">{String(i + 1).padStart(2, "0")}</div>
+                  <div className="job-main">
+                    <div className="job-top">
+                      <div>
+                        <h3>{job.role}</h3>
+                        <div className="company">{job.company} <span>·</span> {job.location}</div>
+                      </div>
+                      <div className="period">{job.period}</div>
+                    </div>
+                    <div className="job-tag">{job.tag}</div>
+                    <ul>
+                      {job.points.map((point, j) => <li key={j}>{point}</li>)}
+                    </ul>
+                  </div>
+                </article>
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <section className="section-wrap content-section" id="skills">
-        <div className="section-heading"><div><span className="section-kicker">04 / CAPABILITIES</span><h2>Tools for<br/><em>real-world outcomes.</em></h2></div><p className="section-summary">A blend of technical tools and business capabilities built through hands-on work in reporting, analytics, automation and cross-functional projects.</p></div>
-        <div className="skills-grid">{skillGroups.map(group => <div className="skill-group" key={group.title}><h3>{group.title}</h3><div className="chips">{group.items.map(item => <span className="chip" key={item}>{item}</span>)}</div></div>)}</div>
-      </section>
-
-      <section className="projects-section" id="projects">
-        <div className="section-wrap content-section">
-          <div className="section-heading"><div><span className="section-kicker">05 / SELECTED WORK</span><h2>Curiosity beyond<br/><em>the day job.</em></h2></div><p className="section-summary">Personal projects exploring data engineering, forecasting, application development and generative AI.</p></div>
-          <div className="project-grid">{projects.map(project => <article className="project-card" key={project.number}>
-            <div className="project-top"><span>{project.number} / PROJECT</span><span className="project-arrow">↗</span></div>
-            <div className="project-type">{project.type}</div><h3>{project.title}</h3><p>{project.description}</p>
-            <div className="project-links">{project.links.map(link => <a href={link.href} target="_blank" rel="noreferrer" key={link.label}>{link.label} <Icon name="arrow"/></a>)}</div>
-          </article>)}</div>
-        </div>
-      </section>
-
-      <section className="section-wrap content-section education-section" id="education">
-        <div className="section-heading"><div><span className="section-kicker">06 / EDUCATION</span><h2>Learning is<br/><em>part of the process.</em></h2></div></div>
-        <div className="education-grid">
-          <div className="education-item"><span className="edu-date">2019 — 2021</span><h3>MSc in Business Analytics</h3><p>University of Geneva</p></div>
-          <div className="education-item"><span className="edu-date">2016 — 2019</span><h3>BSc in Economics & Management</h3><p>University of Geneva</p></div>
-        </div>
-        <div className="cert-block"><h3>Certifications</h3><div className="cert-list">{certifications.map(c => <div className="cert" key={c}><Icon name="check"/>{c}</div>)}</div></div>
-        <div className="language-row"><span>LANGUAGES</span><strong>French <small>Native</small></strong><strong>English <small>C1</small></strong></div>
-      </section>
-
-      <section className="contact-section" id="contact">
-        <div className="section-wrap contact-inner">
-          <span className="section-kicker">07 / CONTACT</span>
-          <h2>Let’s make<br/><em>something meaningful.</em></h2>
-          <p>Have a project, an opportunity or simply want to connect? I’d be happy to hear from you.</p>
-          <a className="button button-light" href={`mailto:${profile.email}`}>Start a conversation <Icon name="arrow"/></a>
-          <div className="contact-details">
-            <a href={`mailto:${profile.email}`}><Icon name="mail"/>{profile.email}</a>
-            <a href={profile.linkedin} target="_blank" rel="noreferrer"><Icon name="linkedin"/>LinkedIn <Icon name="arrow"/></a>
-            <a href={profile.github} target="_blank" rel="noreferrer"><Icon name="github"/>GitHub <Icon name="arrow"/></a>
-            <a href={profile.tableau} target="_blank" rel="noreferrer">Tableau Public <Icon name="arrow"/></a>
+        <section className="section-wrap content-section" id="skills">
+          <div className="section-heading">
+            <div>
+              <span className="section-kicker">04 / CAPABILITIES</span>
+              <h2>Tools for<br/><em>real-world outcomes.</em></h2>
+            </div>
+            <p className="section-summary">
+              A blend of technical tools and business capabilities built through hands-on work in reporting, analytics, automation and cross-functional projects.
+            </p>
           </div>
-        </div>
-      </section>
 
-      <section className="section-wrap qr-section">
-        <div className="qr-copy"><span className="section-kicker">SHARE MY PROFILE</span><h2>One scan.<br/><em>One introduction.</em></h2><p>Once the website is published, generate a QR code that links directly to this page. Add it to your printed CV or business card.</p></div>
-        <form className="qr-tool" onSubmit={generateQr}>
-          <label htmlFor="qr-url">Your published website URL</label>
-          <div className="qr-input-row"><input id="qr-url" value={qrUrl} onChange={e => setQrUrl(e.target.value)} placeholder="https://your-domain.com"/><button type="submit">Create QR <Icon name="arrow"/></button></div>
-          {qrError && <p className="qr-error">{qrError}</p>}
-          {qrData && <div className="qr-result"><img src={qrData} alt="QR code linking to the online CV"/><a href={qrData} download="dario-dantoni-cv-qr.png">Download QR code ↓</a></div>}
-          <p className="qr-hint">Generate this after deployment so the QR code points to your permanent public address.</p>
-        </form>
-      </section>
-    </main>
+          <div className="skills-grid">
+            {skillGroups.map(group => (
+              <div className="skill-group" key={group.title}>
+                <h3>{group.title}</h3>
+                <div className="chips">
+                  {group.items.map(item => <span className="chip" key={item}>{item}</span>)}
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
 
-    <footer><a className="wordmark" href="#home">DD<span>.</span></a><span>© {new Date().getFullYear()} {profile.name}</span><a href="#home">BACK TO TOP ↑</a></footer>
-  </>;
+        <section className="projects-section" id="projects">
+          <div className="section-wrap content-section">
+            <div className="section-heading">
+              <div>
+                <span className="section-kicker">05 / SELECTED WORK</span>
+                <h2>Curiosity beyond<br/><em>the day job.</em></h2>
+              </div>
+              <p className="section-summary">
+                Personal projects exploring data engineering, forecasting, application development and generative AI.
+              </p>
+            </div>
+
+            <div className="project-grid">
+              {projects.map(project => (
+                <article className="project-card" key={project.number}>
+                  <div className="project-top">
+                    <span>{project.number} / PROJECT</span>
+                    <span className="project-arrow">↗</span>
+                  </div>
+                  <div className="project-type">{project.type}</div>
+                  <h3>{project.title}</h3>
+                  <p>{project.description}</p>
+                  <div className="project-links">
+                    {project.links.map(link => (
+                      <a href={link.href} target="_blank" rel="noreferrer" key={link.label}>
+                        {link.label} <Icon name="arrow"/>
+                      </a>
+                    ))}
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="section-wrap content-section education-section" id="education">
+          <div className="section-heading">
+            <div>
+              <span className="section-kicker">06 / EDUCATION</span>
+              <h2>Learning is<br/><em>part of the process.</em></h2>
+            </div>
+          </div>
+
+          <div className="education-grid">
+            <div className="education-item">
+              <span className="edu-date">2019 — 2021</span>
+              <h3>MSc in Business Analytics</h3>
+              <p>University of Geneva</p>
+            </div>
+            <div className="education-item">
+              <span className="edu-date">2016 — 2019</span>
+              <h3>BSc in Economics & Management</h3>
+              <p>University of Geneva</p>
+            </div>
+          </div>
+
+          <div className="cert-block">
+            <h3>Certifications</h3>
+            <div className="cert-list">
+              {certifications.map(c => (
+                <div className="cert" key={c}><Icon name="check"/>{c}</div>
+              ))}
+            </div>
+          </div>
+
+          <div className="language-row">
+            <span>LANGUAGES</span>
+            <strong>French <small>Native</small></strong>
+            <strong>English <small>C1</small></strong>
+          </div>
+        </section>
+
+        <section className="contact-section" id="contact">
+          <div className="section-wrap contact-inner">
+            <span className="section-kicker">07 / CONTACT</span>
+            <h2>Let’s make<br/><em>something meaningful.</em></h2>
+            <p>Have a project, an opportunity or simply want to connect? I’d be happy to hear from you.</p>
+            <a className="button button-light" href={`mailto:${profile.email}`}>
+              Start a conversation <Icon name="arrow"/>
+            </a>
+
+            <div className="contact-details">
+              <a href={`mailto:${profile.email}`}><Icon name="mail"/>{profile.email}</a>
+              <a href={profile.linkedin} target="_blank" rel="noreferrer"><Icon name="linkedin"/>LinkedIn <Icon name="arrow"/></a>
+              <a href={profile.github} target="_blank" rel="noreferrer"><Icon name="github"/>GitHub <Icon name="arrow"/></a>
+              <a href={profile.tableau} target="_blank" rel="noreferrer">Tableau Public <Icon name="arrow"/></a>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        <a className="wordmark" href="#home">DD<span>.</span></a>
+        <span>© {new Date().getFullYear()} {profile.name}</span>
+        <a href="#home">BACK TO TOP ↑</a>
+      </footer>
+    </>
+  );
 }
 
 createRoot(document.getElementById("root")).render(<App />);

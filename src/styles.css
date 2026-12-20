@@ -391,8 +391,7 @@ h2 em {
   margin-bottom: 58px;
 }
 
-.section-heading h2,
-.qr-copy h2 {
+.section-heading h2 {
   font-size: 52px;
   line-height: 1.08;
   letter-spacing: -2px;
@@ -808,113 +807,6 @@ h2 em {
   width: 14px;
 }
 
-/* QR CODE */
-
-.qr-section {
-  padding-top: 80px;
-  padding-bottom: 80px;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 70px;
-  align-items: center;
-}
-
-.qr-copy h2 {
-  font-size: 42px;
-}
-
-.qr-copy p {
-  font-size: 12px;
-  line-height: 1.8;
-  color: #B8C1CF;
-  max-width: 390px;
-  margin-top: 18px;
-}
-
-.qr-tool {
-  background: #1D3152;
-  padding: 25px;
-  border: 1px solid #465674;
-}
-
-.qr-tool label {
-  display: block;
-  font-size: 11px;
-  font-weight: 600;
-  margin-bottom: 10px;
-  color: #F4F0E7;
-}
-
-.qr-input-row {
-  display: flex;
-  gap: 8px;
-}
-
-.qr-input-row input {
-  min-width: 0;
-  flex: 1;
-  border: 1px solid #465674;
-  background: #101C35;
-  padding: 12px;
-  font: 11px 'DM Sans', sans-serif;
-  color: #F4F0E7;
-}
-
-.qr-input-row input::placeholder {
-  color: #9BA8BA;
-}
-
-.qr-input-row button {
-  border: 0;
-  background: #C2A15D;
-  color: #101C35;
-  padding: 0 15px;
-  font: 600 10px 'DM Sans', sans-serif;
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  cursor: pointer;
-}
-
-.qr-input-row button:hover {
-  background: #D7B978;
-}
-
-.qr-input-row button svg {
-  width: 13px;
-}
-
-.qr-hint,
-.qr-error {
-  font-size: 10px;
-  color: #B8C1CF;
-  line-height: 1.6;
-  margin: 12px 0 0;
-}
-
-.qr-error {
-  color: #F09A9A;
-}
-
-.qr-result {
-  display: flex;
-  align-items: center;
-  gap: 18px;
-  margin-top: 20px;
-}
-
-.qr-result img {
-  width: 120px;
-  height: 120px;
-  border: 1px solid #465674;
-}
-
-.qr-result a {
-  font-size: 11px;
-  font-weight: 600;
-  color: #D7B978;
-}
-
 /* FOOTER */
 
 footer {
@@ -1134,17 +1026,6 @@ footer > a:last-child {
     margin-top: 45px;
   }
 
-  .qr-section {
-    grid-template-columns: 1fr;
-    gap: 25px;
-    padding-top: 65px;
-    padding-bottom: 65px;
-  }
-
-  .qr-copy h2 {
-    font-size: 40px;
-  }
-
   footer {
     padding: 0 20px;
   }
@@ -1175,14 +1056,5 @@ footer > a:last-child {
 
   .cert-list {
     grid-template-columns: 1fr;
-  }
-
-  .qr-input-row {
-    flex-direction: column;
-  }
-
-  .qr-input-row button {
-    padding: 13px;
-    justify-content: center;
   }
 }
