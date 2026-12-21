@@ -102,7 +102,7 @@ const projects = [
     type: "Full-stack · React · Supabase",
     description: "Designed and deployed a shared household task-management application with authentication, row-level security, activity management and monthly contribution dashboards.",
     links: [
-      { label: "GitHub Repository", href: "https://github.com/DantoniDario/household-tracker" },
+      { label: "GitHub Repository", href: "https://github.com/DantoniDario/house-effort" },
     ],
   },
   {
