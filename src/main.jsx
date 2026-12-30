@@ -7,7 +7,7 @@ const profile = {
   name: "Dario Dantoni",
   role: "Business Planning Analyst",
   location: "Geneva, Switzerland",
-  email: "xxxx@gmail.com",
+  email: "dantoni.da@gmail.com",
   phone: "+xx xx xxx xx xx",
   linkedin: "https://www.linkedin.com/in/dantonid/",
   github: "https://github.com/DantoniDario",
